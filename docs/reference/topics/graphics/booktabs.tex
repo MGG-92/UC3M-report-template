@@ -31,3 +31,48 @@
 digits and two decimals. Use \texttt{tabularx} for text columns and
 \texttt{longtable} for tables spanning pages.
 \input{topics/graphics/numeric_results}
+
+\begin{nobreaks}
+\partlabel{Grouped rows and multiline headers}
+\verb|\shortstack| is a standard LaTeX command: it breaks a cell into
+short centered lines without adding a package. Combine it with
+\texttt{booktabs} rules and \texttt{siunitx} units.
+\begin{referencecode}
+\begin{tabular}{llcc}
+    \toprule
+    \textbf{Design} & \textbf{Mode} &
+    \shortstack{Natural frequency\\
+        \mbox{[\unit{\radian\per\second}]}} &
+    \shortstack{Damping\\ratio} \\
+    \midrule
+    A & Fast & 4.0 & 0.7 \\
+      & Slow & 0.2 & 0.5 \\
+    \cmidrule(lr){1-4}
+    B & Fast & 5.0 & 0.8 \\
+      & Slow & 0.3 & 0.6 \\
+    \bottomrule
+\end{tabular}
+\end{referencecode}
+
+\begin{center}
+\begin{tabular}{llcc}
+    \toprule
+    \textbf{Design} & \textbf{Mode} &
+    \shortstack{Natural frequency\\
+        \mbox{[\unit{\radian\per\second}]}} &
+    \shortstack{Damping\\ratio} \\
+    \midrule
+    A & Fast & 4.0 & 0.7 \\
+      & Slow & 0.2 & 0.5 \\
+    \cmidrule(lr){1-4}
+    B & Fast & 5.0 & 0.8 \\
+      & Slow & 0.3 & 0.6 \\
+    \bottomrule
+\end{tabular}
+\end{center}
+The \texttt{(lr)} option
+trims both ends of \verb|\cmidrule|, and \texttt{1-4} selects its
+column range. An empty first cell associates the next row with the
+same design without needing a merged cell. For numeric \texttt{S}
+columns, enclose a text header in braces to bypass number parsing.
+\end{nobreaks}

@@ -11,6 +11,8 @@
 
 ### Added
 
+- Homework-5 reference examples for measured paragraph indents (`changepage`), multiline table headers, grouped rows, and named mathematical operators.
+
 - A minimal report body, quick start, and build documentation.
 - Runnable MATLAB value and table export examples with accompanying LaTeX documents.
 - A cross-platform build script and GitHub Actions compilation workflow, including PDF and template ZIP artifacts.
