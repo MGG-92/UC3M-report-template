@@ -60,12 +60,14 @@ generated from `docs/reference/main.tex`.
 - Preserve the coursework template's layout unless the requested update requires
   a shared change. Use `lipsum` for placeholder prose.
 
-## Build and verify
+## Compile and verify
 
-1. Run `python scripts/build.py` from the repository root. It compiles the
-   template and reference with at least two TeX passes, validates their logs,
-   and creates a source ZIP of the self-contained template. Use
-   `--engine tectonic` when pdfLaTeX is unavailable.
+1. Compile directly with pdfLaTeX from each document's source directory:
+   `template/` for the report and `docs/reference/` for the reference.
+   Run `pdflatex -interaction=nonstopmode -halt-on-error -no-shell-escape main.tex`
+   at least twice for each document. PDFs and auxiliary files remain beside
+   their sources. Do not introduce build scripts, a build directory, Python
+   dependencies, automated ZIP packaging, or GitHub compilation workflows.
 
 2. Check the final log for errors, undefined references, and overfull boxes.
    Resolve issues introduced by the update. If labels still change, rerun.
@@ -75,13 +77,13 @@ generated from `docs/reference/main.tex`.
    regressions.
 4. If shared package loading or definitions changed, compile `template/main.tex` too
    and verify compatibility with the report template.
-5. Only after successful verification, copy `build/reference/main.pdf` to the repository
+5. Only after successful verification, copy `docs/reference/main.pdf` to the repository
    root as `Package Reference.pdf`. Never edit the PDF independently of its
    sources. If compilation is unavailable or fails, preserve the existing root
    PDF and state the limitation; do not claim it has been regenerated.
 6. Review `git diff --check`, the changed files, and Git status. Keep source and
    generated root PDF changes together. Do not track temporary render images,
-   logs, auxiliary files, or the ignored `build/reference/main.pdf`.
+   logs, auxiliary files, or the ignored `docs/reference/main.pdf`.
 7. Report the additions (or the absence of new material), validation performed,
    and the actual commit/push status. Commit or publish according to the user's
    request and established branch workflow; this file alone does not authorize
@@ -101,7 +103,8 @@ Write each README prose paragraph on a single physical line. Do not insert manua
 - `template/settings.tex` contains report metadata; `sections/` contains content.
 - Keep the reference's shared-style search path pointed at `../../template/`.
 - `docs/matlab.md` owns MATLAB usage documentation; the README links to it.
-- Run MATLAB examples from `matlab/examples/`; generated files belong in `build/`.
-- Keep local and GitHub builds on `scripts/build.py`; automation must not commit
-  generated PDFs or publish releases without a user request.
+- MATLAB examples write their generated documents into `matlab/examples/values/`
+  and `matlab/examples/table/`; these directories are ignored by Git.
+- Keep the workflow focused on MATLAB and LaTeX sources compiled directly.
+  Do not add compilation automation or publish releases without a user request.
 - Use lowercase directory names. Preserve the public root PDF filename.

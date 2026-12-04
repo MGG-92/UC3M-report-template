@@ -1,9 +1,8 @@
 % Export a table and generate a small document that includes it.
 exampleDir = fileparts(mfilename('fullpath'));
 matlabDir = fileparts(exampleDir);
-repoDir = fileparts(matlabDir);
 addpath(matlabDir);
-outputDir = fullfile(repoDir, 'build', 'matlab-examples', 'table');
+outputDir = fullfile(exampleDir, 'table');
 if ~isfolder(outputDir), mkdir(outputDir); end
 
 T = table(["A"; "B"], [24.525; 19.620], ...

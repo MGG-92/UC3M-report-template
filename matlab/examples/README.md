@@ -1,11 +1,11 @@
 # MATLAB examples
 
-Run either script from MATLAB, from any working directory. The scripts locate the shared helpers from their own file paths and write all generated files into `build/matlab-examples/`.
+Run either script from MATLAB, from any working directory. The scripts locate the shared helpers from their own file paths and write all generated files into `matlab/examples/`.
 
 | Script | Demonstrates | Output directory |
 | --- | --- | --- |
-| `export_values.m` | Exporting named scalar values, then inserting them with units. | `build/matlab-examples/values/` |
-| `export_table.m` | Exporting a table with custom headers, caption, and precision. | `build/matlab-examples/table/` |
+| `export_values.m` | Exporting named scalar values, then inserting them with units. | `matlab/examples/values/` |
+| `export_table.m` | Exporting a table with custom headers, caption, and precision. | `matlab/examples/table/` |
 
 Each script creates `main.tex` and its generated data file. Change into that output directory and run `pdflatex main.tex` twice. The small example document loads the repository's actual template styles. Run `export_values` again after changing a calculation, then recompile to update the displayed values.
 

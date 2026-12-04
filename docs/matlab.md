@@ -125,4 +125,4 @@ export2latex(filename=valuesFile);
 
 ## Runnable examples
 
-Run `matlab/examples/export_values.m` or `matlab/examples/export_table.m` in MATLAB. Both resolve paths from their own location and write into `build/matlab-examples/`. Each example also creates a small LaTeX document that can be compiled from that folder with `pdflatex main.tex` (twice). See [examples/README.md](../matlab/examples/README.md).
+Run `matlab/examples/export_values.m` or `matlab/examples/export_table.m` in MATLAB. Both resolve paths from their own location and write into `matlab/examples/`. Each example also creates a small LaTeX document that can be compiled from that folder with `pdflatex main.tex` (twice). See [examples/README.md](../matlab/examples/README.md).

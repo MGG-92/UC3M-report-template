@@ -21,9 +21,15 @@ pdflatex -interaction=nonstopmode -halt-on-error -no-shell-escape main.tex
 pdflatex -interaction=nonstopmode -halt-on-error -no-shell-escape main.tex
 ```
 
+The PDF appears beside the source as `main.pdf`. An editor such as TeXstudio or VS Code with LaTeX Workshop can run pdfLaTeX for you. The template requires `siunitx` v3 and a LaTeX kernel from November 2021 or later; install any missing packages through MiKTeX or TeX Live.
+
+## Update the package reference
+
+Open `docs/reference/main.tex` and compile from `docs/reference/` with the same two pdfLaTeX commands. After checking `docs/reference/main.pdf`, copy it to the repository root as `Package Reference.pdf`.
+
 ## Overleaf
 
-Upload the contents of `template/` as a ZIP project, keeping its internal directories. Select `main.tex` as the main document and pdfLaTeX as the compiler. The repository build also creates `build/uc3m-report-template.zip`, which contains only the template sources and images.
+Upload the contents of `template/` as a ZIP project, keeping its internal directories. Select `main.tex` as the main document and pdfLaTeX as the compiler. Create the ZIP directly from the contents of `template/`; no preparation script is needed.
 
 ## Styles and images
 

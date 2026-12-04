@@ -1,9 +1,8 @@
 % Export scalar results and generate a small document that uses them.
 exampleDir = fileparts(mfilename('fullpath'));
 matlabDir = fileparts(exampleDir);
-repoDir = fileparts(matlabDir);
 addpath(matlabDir);
-outputDir = fullfile(repoDir, 'build', 'matlab-examples', 'values');
+outputDir = fullfile(exampleDir, 'values');
 if ~isfolder(outputDir), mkdir(outputDir); end
 
 mass = 2.5;

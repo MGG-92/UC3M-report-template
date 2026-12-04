@@ -1,5 +1,6 @@
-# Build outputs and generated examples
-/build/
+# Generated MATLAB example documents
+/matlab/examples/values/
+/matlab/examples/table/
 
 # MATLAB autosave
 *.asv

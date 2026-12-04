@@ -25,15 +25,12 @@ Export calculated values with `export2latex`, export tables with `table2latex`, 
 | `template/` | Copyable report, metadata, sections, images, and shared styles. |
 | `docs/` | Quick start, MATLAB guide, and package-reference sources. |
 | `matlab/` | Reusable MATLAB functions and runnable examples. |
-| `scripts/` | Local and CI build command. |
-| `.github/workflows/` | Automatic compilation and downloadable build artifacts. |
-| `build/` | Generated PDFs, logs, and template ZIP; ignored by Git. |
 
-## Build and contribute
+## Compile directly
 
-With Python 3.10+ and pdfLaTeX on your PATH, run `python scripts/build.py` from the repository root. The command compiles both documents, checks their logs, and creates `build/uc3m-report-template.zip`. Tectonic is also supported with `--engine tectonic`. See [building and maintenance](docs/building.md) for targets and publishing the reference.
+Open `template/main.tex` in your LaTeX editor to compile the report, or `docs/reference/main.tex` to compile the reference. Use pdfLaTeX and compile from the folder containing the chosen file. Compile twice to update the contents and references; each PDF is saved beside its source as `main.pdf`. Only a TeX distribution such as MiKTeX or TeX Live is required; there are no build scripts, Python requirements, or automatic GitHub builds.
 
-GitHub Actions runs the same build on pushes, pull requests, and manual dispatch. Successful runs provide the two PDFs and a copyable template ZIP as an artifact. Maintenance conventions are in [AGENTS.md](AGENTS.md), and structural changes are recorded in [CHANGELOG.md](CHANGELOG.md).
+After checking an updated reference, copy `docs/reference/main.pdf` to the root as `Package Reference.pdf`. See the [quick start](docs/quickstart.md) for commands and Overleaf. Maintenance conventions are in [AGENTS.md](AGENTS.md).
 
 ## License
 
