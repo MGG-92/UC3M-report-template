@@ -1,0 +1,75 @@
+\packageentry{equations}{amsmath -- Equations and matrices}
+\partlabel{Preamble}
+\begin{referencecode}
+\usepackage{amsmath}
+\end{referencecode}
+\partlabel{Aligned equations -- one number per line}
+\begin{referencecode}
+\begin{align}
+    F &= ma \label{eq:dynamics} \\
+    a &= \frac{F}{m} \label{eq:acceleration}
+\end{align}
+\end{referencecode}
+
+\begin{align}
+    F &= ma \label{eq:dynamics-functional} \\
+    a &= \frac{F}{m} \label{eq:acceleration-functional}
+\end{align}
+
+\partlabel{Several lines -- one equation number}
+\begin{referencecode}
+\begin{equation}
+    \begin{split}
+        E &= T + V \\
+          &= \frac{1}{2}mv^2 + mgh
+    \end{split}
+    \label{eq:energy}
+\end{equation}
+\end{referencecode}
+
+\begin{equation}
+    \begin{split}
+        E &= T + V \\
+          &= \frac{1}{2}mv^2 + mgh
+    \end{split}
+    \label{eq:energy-functional}
+\end{equation}
+
+Use \texttt{align*} for no numbering, \texttt{\string\notag} to suppress
+one line number, and \texttt{\string\eqref\{label\}} for a reference.
+\texttt{\&} marks alignment; \texttt{\\} separates lines.
+
+\begin{nobreaks}
+\partlabel{Named operators and upright subscripts}
+Use \verb|\operatorname| from \texttt{amsmath} for a named operator;
+it supplies upright letters and operator spacing. Use \verb|\mathrm|
+for a descriptive subscript that is not a product of variables.
+\begin{referencecode}
+\[
+    \operatorname{rank}(A) = 2,
+    \qquad \operatorname{cond}(A) = 10
+\]
+\[
+    K_{\mathrm{ref}} =
+    \begin{bmatrix} 1 & 2 \end{bmatrix}
+\]
+\end{referencecode}
+
+\[
+    \operatorname{rank}(A) = 2,
+    \qquad \operatorname{cond}(A) = 10
+\]
+\[
+    K_{\mathrm{ref}} =
+    \begin{bmatrix} 1 & 2 \end{bmatrix}
+\]
+These are illustrative typesetting values, not computed matrix results.
+For an operator used repeatedly, define it once in the preamble:
+\begin{referencecode}
+\DeclareMathOperator{\rank}{rank}
+% Then use \rank(A) in math mode.
+\end{referencecode}
+The template does not define \verb|\rank|.
+\end{nobreaks}
+\input{topics/math/matrices}
+\input{topics/math/control_margins}

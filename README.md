@@ -1,27 +1,37 @@
 # UC3M report template
 
-Template for university assignments and a quick LaTeX package reference.
+A ready-to-use LaTeX report template for university assignments, with shared styles, a rendered package reference, and MATLAB helpers for exporting results.
+
+## Start a report
+
+1. Copy the entire `template/` folder into your coursework project, or upload its contents to Overleaf.
+2. Edit `settings.tex` with your subject, title, authors, and date.
+3. Replace `sections/introduction.tex` with your content and compile `main.tex` from the template folder.
+
+The folder is self-contained: its images and styles travel with the report. See the [quick start](docs/quickstart.md) for local compilation, Overleaf, and adding sections.
 
 ## Package reference
 
-Open `Package Reference.pdf` at the repository root. Packages are grouped by
-class and sorted alphabetically within each class. The guide uses 10 pt
-serif text, selectable code, and rendered examples.
+Open [Package Reference.pdf](Package%20Reference.pdf) for selectable code and rendered examples. Its sources live in `docs/reference/` and load the same `uc3m-report.sty` as the template. The guide includes block diagrams, tables, row-height presets, phase and gain margins, units, and code listings.
 
-The reference is generated from `LaTeX/dev.tex` and shares package definitions
-with the report template. For source organization, editing conventions, and the
-build and verification workflow, see [AGENTS.md](AGENTS.md).
+## MATLAB helpers
 
-The template also provides the Homework-3 row-height presets:
-`\begin{array}[c]{columns}[L]` (or `[XL]`) and `\begin{cases}[L]`
-(or `[XL]`). Omitting the preset preserves the ordinary syntax.
-Graphics loads `array` and defines the struts; Math defines the extended
-`cases`, so load Graphics before Math, as in `main.tex` and `dev.tex`.
-The Layout group defines `\spacedpar` for selected paragraph breaks.
-These helpers and their rendered examples are documented in the reference.
+Export calculated values with `export2latex`, export tables with `table2latex`, and standardize plot appearance with `initialize_plot_configuration`. See the [MATLAB guide](docs/matlab.md) for options and the [runnable examples](matlab/examples/README.md) for complete workflows.
 
-The Homework-4 additions provide `\PM` and `\GM` as upright phase- and
-gain-margin labels in `Packages/Math/package_config.tex`. They are available
-in math mode after loading the Math group; do not redefine them in `main.tex`.
-The `amsmath` entry documents their use, and the `siunitx` entry includes
-decibels, angular frequencies in rad/s, and scientific notation.
+## Repository layout
+
+| Path | Purpose |
+| --- | --- |
+| `template/` | Copyable report, metadata, sections, images, and shared styles. |
+| `docs/` | Quick start, MATLAB guide, and package-reference sources. |
+| `matlab/` | Reusable MATLAB functions and runnable examples. |
+
+## Compile directly
+
+Open `template/main.tex` in your LaTeX editor to compile the report, or `docs/reference/main.tex` to compile the reference. Use pdfLaTeX and compile from the folder containing the chosen file. Compile twice to update the contents and references; each PDF is saved beside its source as `main.pdf`. Only a TeX distribution such as MiKTeX or TeX Live is required; there are no build scripts, Python requirements, or automatic GitHub builds.
+
+After checking an updated reference, copy `docs/reference/main.pdf` to the root as `Package Reference.pdf`. See the [quick start](docs/quickstart.md) for commands and Overleaf. Maintenance conventions are in [AGENTS.md](AGENTS.md).
+
+## License
+
+Distributed under the [MIT License](LICENSE).

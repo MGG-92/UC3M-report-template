@@ -1,0 +1,48 @@
+\packageentry{changepage}{changepage -- Local paragraph margins}
+\partlabel{Preamble}
+The template already loads \texttt{changepage} in the Layout group.
+For a standalone document, load it once and allocate a length for the
+measured indent. The length below is an example definition, not a
+helper supplied by the template.
+\begin{referencecode}
+\usepackage{changepage}
+\newlength{\headingindent}
+\end{referencecode}
+
+\partlabel{Align a continuation with a subsection's text}
+After a numbered subsection, measure the printed number and its gap
+using the same font as the heading. The standard \texttt{article}
+subsection uses \verb|\large\bfseries| and a \verb|\quad| gap.
+If the heading format changes, update this measurement too.
+\begin{referencecode}
+\settowidth{\headingindent}
+    {\large\bfseries\thesubsection\quad}
+\begin{adjustwidth}{\headingindent}{0pt}
+    \setlength{\parindent}{0pt}
+    \lipsum[1][1-2]
+    \[
+        y = Cx, \qquad u = -Kx
+    \]
+\end{adjustwidth}
+\end{referencecode}
+
+\begingroup
+\newlength{\headingindent}
+\settowidth{\headingindent}
+    {\large\bfseries\thesubsection\quad}
+\begin{adjustwidth}{\headingindent}{0pt}
+    \setlength{\parindent}{0pt}
+    \lipsum[1][1-2]
+    \[
+        y = Cx, \qquad u = -Kx
+    \]
+\end{adjustwidth}
+\endgroup
+
+The two arguments of \texttt{adjustwidth} are the left and right
+indents. Positive lengths narrow the local text area; \texttt{0pt}
+leaves that edge unchanged. Text and displayed equations share the new
+margins, and \verb|\linewidth| reflects the available width.
+The environment can break across pages; it does not keep a block together.
+Use \texttt{needspace} before the heading when its opening text needs
+reserved space (page~\pageref{space}).
