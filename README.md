@@ -34,4 +34,8 @@ After checking an updated reference, copy `docs/reference/main.pdf` to the root 
 
 ## License
 
-Distributed under the [MIT License](LICENSE).
+The original code and documentation in this repository are distributed under the [MIT License](LICENSE), except for third-party materials identified below.
+
+UC3M logos and other third-party names, trademarks, and assets are not covered by this repository's MIT License. They remain the property of their respective rights holders. Their inclusion does not grant permission to reuse them or imply endorsement by UC3M; any use must comply with the rights holder's applicable terms.
+
+Using this template does not place the original content of your reports under the MIT License. You retain the rights to the content you create and may choose its license or keep it private. Any template source code you redistribute remains subject to the MIT License, including its copyright and license notice requirements; third-party materials retain their own terms.
